@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I Love You Kristel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="heart-container" id="heart"></div>
+
+  <script>
+    fetch("message.json")
+      .then(response => response.json())
+      .then(data => {
+        const heart = document.getElementById("heart");
+
+        const points = [];
+        const scale = 12;
+
+        // Heart Formula
+        for (let t = 0; t < Math.PI * 2; t += 0.08) {
+          let x = 16 * Math.pow(Math.sin(t), 3);
+          let y =
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t);
+
+          points.push({
+            x: x * scale,
+            y: -y * scale
+          });
+        }
+
+        // Create Text Particles
+        points.forEach((point, index) => {
+          const span = document.createElement("span");
+          span.className = "love-text";
+          span.innerText = data.message;
+
+          span.style.left = `calc(50% + ${point.x}px)`;
+          span.style.top = `calc(50% + ${point.y}px)`;
+
+          span.style.animationDelay = `${index * 0.03}s`;
+
+          heart.appendChild(span);
+        });
+      });
+  </script>
+
+</body>
+</html>
